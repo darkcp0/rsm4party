@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Connect your platforms — RSM4PARTY</title>
+<link rel="stylesheet" href="/css/app.css" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+<header id="topbar"></header>
+<main class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h1 style="font-size:clamp(1.7rem,3vw,2.4rem)">Connect your platforms</h1>
+        <p style="margin:0;max-width:70ch">
+          Every card below states exactly what this deployment can do. Nothing is marked connected unless it really is,
+          and no streaming password is ever collected — RSM4PARTY never asks for one.
+        </p>
+      </div>
+    </div>
+
+    <div class="card tight" style="margin-bottom:18px">
+      <div class="row wrap" style="gap:18px">
+        <span class="chip ok">In-page sync</span><span class="muted" style="font-size:.88rem">works with no extension</span>
+        <span class="chip violet">Extension</span><span class="muted" style="font-size:.88rem">syncs inside your own browser tab</span>
+        <span class="chip warn">Manual start</span><span class="muted" style="font-size:.88rem">countdown only — no automatic control</span>
+      </div>
+    </div>
+
+    <div id="platformGrid" class="platform-grid">
+      <div class="skeleton" style="min-height:180px"></div>
+      <div class="skeleton" style="min-height:180px"></div>
+      <div class="skeleton" style="min-height:180px"></div>
+    </div>
+
+    <section class="section">
+      <div class="card pad">
+        <h2>The browser extension</h2>
+        <p style="max-width:80ch">
+          Netflix, Disney+ and the other subscription players cannot be controlled by a website: their streams are
+          DRM-protected and they expose no playback API. The RSM4PARTY extension is the same approach Teleparty and Rave use.
+          It runs a content script inside the streaming page, in your own signed-in browser, finds the video element, and
+          exchanges play, pause, seek and position with your room. It does not touch DRM, does not copy streams, and never
+          sees your credentials.
+        </p>
+        <div class="row wrap" style="gap:10px">
+          <a class="btn violet" href="/extension.html">How to install it</a>
+          <a class="btn ghost" href="/rooms.html">Create a room first</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<footer id="footer"></footer>
+<script type="module" src="/js/platforms.js"></script>
+</body>
+</html>

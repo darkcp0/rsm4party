@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Profile — RSM4PARTY</title>
+<link rel="stylesheet" href="/css/app.css" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+<header id="topbar"></header>
+<main class="section">
+  <div class="wrap">
+    <div class="card pad" style="margin-bottom:18px">
+      <div class="profile-head">
+        <div id="bigAvatar"></div>
+        <div style="flex:1;min-width:220px">
+          <h1 id="username" style="font-size:1.6rem;margin-bottom:2px">…</h1>
+          <div class="muted" id="email" style="font-size:.86rem"></div>
+          <div class="row" style="gap:22px;margin-top:14px">
+            <div class="stat"><b id="statRooms">0</b><span>rooms joined</span></div>
+            <div class="stat"><b id="statFriends">0</b><span>friends</span></div>
+            <div class="stat"><b id="statFavs">0</b><span>favorites</span></div>
+          </div>
+        </div>
+        <a class="btn primary" href="/rooms.html">+ New room</a>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <section class="card pad">
+        <h2 style="font-size:1.1rem">Profile</h2>
+        <form id="profileForm" class="stack">
+          <div class="field">
+            <label for="bio">Bio</label>
+            <textarea id="bio" maxlength="280" placeholder="What do you watch?"></textarea>
+          </div>
+          <div class="field">
+            <label>Avatar</label>
+            <div id="avatarPicker" class="row wrap" style="gap:8px"></div>
+          </div>
+          <button class="btn primary" type="submit" id="saveProfile">Save profile</button>
+        </form>
+      </section>
+
+      <section class="card pad">
+        <h2 style="font-size:1.1rem">Favorites</h2>
+        <form id="favForm" class="row" style="gap:8px;margin-bottom:12px">
+          <input id="favTitle" placeholder="Film, series or album" maxlength="120" />
+          <select id="favKind" style="width:auto">
+            <option value="movie">Film</option>
+            <option value="series">Series</option>
+            <option value="music">Music</option>
+            <option value="other">Other</option>
+          </select>
+          <button class="btn small" type="submit">Add</button>
+        </form>
+        <div id="favList" class="list"></div>
+      </section>
+
+      <section class="card pad">
+        <h2 style="font-size:1.1rem">Watch history</h2>
+        <div id="historyList" class="list"></div>
+      </section>
+
+      <section class="card pad">
+        <h2 style="font-size:1.1rem">Browser extension</h2>
+        <p class="help">
+          The extension needs a device token instead of a cookie. Create one here, paste it into the extension popup,
+          and revoke it any time. The token is shown once.
+        </p>
+        <form id="deviceForm" class="row" style="gap:8px;margin-bottom:12px">
+          <input id="deviceLabel" placeholder="Device name (e.g. my laptop)" maxlength="60" />
+          <button class="btn small primary" type="submit">Create token</button>
+        </form>
+        <div id="newToken" class="hide invite-box" style="margin-bottom:12px">
+          <input id="tokenValue" readonly />
+          <button class="btn small" id="copyToken">Copy</button>
+        </div>
+        <div id="deviceList" class="list"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer id="footer"></footer>
+<script type="module" src="/js/profile.js"></script>
+</body>
+</html>

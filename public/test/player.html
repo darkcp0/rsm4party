@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Player test page — RSM4PARTY Sync</title>
+<style>
+  body { margin: 0; background: #08080c; color: #f4f5fa; font: 14px/1.5 system-ui, sans-serif; }
+  .bar { padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.1); display: flex; gap: 10px; align-items: center; }
+  .badge { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; padding: 3px 8px; border-radius: 999px; background: rgba(229,9,20,.2); border: 1px solid rgba(229,9,20,.4); }
+  .wrap { max-width: 900px; margin: 26px auto; padding: 0 18px; }
+  .player { position: relative; border-radius: 14px; overflow: hidden; background: #000; border: 1px solid rgba(255,255,255,.1); }
+  video { width: 100%; display: block; }
+  .meta { margin-top: 14px; color: #9aa1b5; font-size: 13px; }
+  .controls { display: flex; gap: 8px; margin-top: 12px; }
+  button { padding: 8px 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); color: #fff; cursor: pointer; }
+  code { background: rgba(255,255,255,.08); padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+  <div class="bar"><span class="badge">Test page</span><strong>Streaming-page stand-in</strong></div>
+  <div class="wrap">
+    <p class="meta">
+      This page behaves like a streaming site: a real <code>&lt;video&gt;</code> element, nested inside containers and a shadow root.
+      Load the RSM4PARTY Sync extension, connect it to a room, and open this page in two browsers to see the extension drive playback.
+    </p>
+    <div class="player" id="playerHost"></div>
+    <div class="controls">
+      <button id="playBtn">Play</button>
+      <button id="pauseBtn">Pause</button>
+      <button id="seekBtn">Seek +15s</button>
+      <span class="meta" id="state" style="margin:0;align-self:center"></span>
+    </div>
+    <p class="meta">Video: <code>/media/demo.mp4</code> — a 60 second generated clip served by this server.</p>
+  </div>
+  <script>
+    // Build the player inside a shadow root so the content script has to walk shadow DOM,
+    // exactly like some real players do.
+    const host = document.getElementById('playerHost');
+    const root = host.attachShadow({ mode: 'open' });
+    root.innerHTML = `
+      <div class="outer" style="position:relative">
+        <div class="inner">
+          <video id="v" src="/media/demo.mp4" controls preload="auto" playsinline></video>
+        </div>
+      </div>`;
+    const v = root.getElementById('v');
+    document.getElementById('playBtn').onclick = () => v.play();
+    document.getElementById('pauseBtn').onclick = () => v.pause();
+    document.getElementById('seekBtn').onclick = () => (v.currentTime = Math.min(v.duration || 60, v.currentTime + 15));
+    setInterval(() => {
+      document.getElementById('state').textContent = `${v.paused ? 'paused' : 'playing'} · ${v.currentTime.toFixed(1)}s / ${(v.duration || 0).toFixed(0)}s`;
+    }, 500);
+  </script>
+</body>
+</html>

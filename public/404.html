@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Not found — RSM4PARTY</title>
+<link rel="stylesheet" href="/css/app.css" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+<header id="topbar"></header>
+<main class="section">
+  <div class="wrap center" style="max-width:520px">
+    <div class="card pad">
+      <h1 style="font-size:2rem">404</h1>
+      <p>That page does not exist. The room may have ended, or the link was mistyped.</p>
+      <a class="btn primary" href="/rooms.html">Browse public rooms</a>
+    </div>
+  </div>
+</main>
+<footer id="footer"></footer>
+<script type="module">
+  import { topbar, footer } from '/js/shell.js';
+  import { loadMe } from '/js/api.js';
+  await loadMe();
+  topbar();
+  footer();
+</script>
+</body>
+</html>

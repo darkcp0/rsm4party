@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Room — RSM4PARTY</title>
+<link rel="stylesheet" href="/css/app.css" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+<header id="topbar"></header>
+
+<main class="room-page">
+  <div class="wrap">
+    <div id="gate" class="card pad hide" style="max-width:560px;margin:40px auto"></div>
+
+    <div id="app" class="hide">
+      <div class="room-grid">
+        <section class="stage">
+          <div class="stage-bar">
+            <span class="chip live" id="liveChip">Live</span>
+            <h1 id="roomTitle">Room</h1>
+            <span class="chip" id="kindChip">YouTube</span>
+            <span class="spacer"></span>
+            <span class="chip" id="syncChip">connecting</span>
+            <button class="btn ghost small" id="leaveBtn">Leave</button>
+          </div>
+
+          <div class="player-shell" id="playerShell">
+            <div class="player-overlay hide" id="playOverlay">
+              <div>
+                <p id="overlayText" style="color:#fff;margin-bottom:12px">Tap to join playback with sound</p>
+                <button class="btn primary" id="overlayBtn">Join playback</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls" id="controls">
+            <button class="btn icon" id="playBtn" aria-label="Play or pause">▶</button>
+            <span class="time" id="curTime">0:00</span>
+            <input class="seek" id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek" />
+            <span class="time" id="durTime">0:00</span>
+            <span class="chip violet hide" id="controlChip">Host controls</span>
+            <button class="btn ghost small hide" id="countdownBtn">Start countdown</button>
+          </div>
+
+          <div class="video-dock">
+            <div class="row wrap" style="gap:8px;width:100%">
+              <button class="btn small" id="voiceBtn">Join voice</button>
+              <button class="btn small" id="muteBtn" disabled>Mute</button>
+              <button class="btn small" id="camBtn" disabled>Camera on</button>
+              <button class="btn small" id="screenBtn" disabled>Share screen</button>
+              <span class="muted" id="voiceStatus" style="font-size:.8rem">Voice is off</span>
+            </div>
+            <div class="video-tiles" id="tiles"></div>
+          </div>
+
+          <details class="card tight hide" id="hostPanel">
+            <summary>Change what the room is watching</summary>
+            <form id="sourceForm" class="stack" style="margin-top:8px">
+              <div class="row wrap" style="gap:8px">
+                <select id="sourceKind" style="width:auto">
+                  <option value="youtube">YouTube</option>
+                  <option value="vimeo">Vimeo</option>
+                  <option value="file">Video file</option>
+                  <option value="audio">Audio file</option>
+                  <option value="external">Manual sync service</option>
+                </select>
+                <input id="sourceValue" placeholder="Link or ID" style="flex:1;min-width:180px" />
+                <button class="btn primary small" type="submit">Apply</button>
+              </div>
+              <span class="help">Everyone in the room switches immediately. Position resets to the start.</span>
+            </form>
+          </details>
+        </section>
+
+        <aside class="side">
+          <div class="side-card">
+            <div class="tabs">
+              <button class="tab active" data-panel="chat">Chat</button>
+              <button class="tab" data-panel="people">People <span id="peopleCount"></span></button>
+              <button class="tab" data-panel="invite">Invite</button>
+            </div>
+
+            <div class="panel-body" id="chatPanel">
+              <div class="messages" id="messages"></div>
+            </div>
+
+            <div class="panel-body hide" id="peoplePanel">
+              <div id="requestsBlock"></div>
+              <div id="membersList" class="list"></div>
+              <div class="row" style="margin-top:12px;gap:8px">
+                <button class="btn ghost small" id="lockBtn">Lock room</button>
+                <button class="btn ghost small danger" id="endBtn">End room</button>
+              </div>
+            </div>
+
+            <div class="panel-body hide" id="invitePanel">
+              <p class="muted" style="font-size:.85rem">Share this code or the invite link. Anyone with it can join.</p>
+              <div class="invite-box">
+                <span class="code-big" id="inviteCode">······</span>
+                <button class="btn small" id="copyCode">Copy code</button>
+              </div>
+              <div class="invite-box" style="margin-top:10px">
+                <input id="inviteLink" readonly />
+                <button class="btn small" id="copyLink">Copy link</button>
+              </div>
+              <p class="help" style="margin-top:12px">Private rooms still require your approval, even with the link.</p>
+            </div>
+
+            <div class="typing" id="typing"></div>
+
+            <div class="composer" id="composer" style="position:relative">
+              <div class="reply-quote hide" id="replyBanner"></div>
+              <div class="composer-row">
+                <textarea id="msgInput" rows="1" maxlength="1000" placeholder="Message the room"></textarea>
+                <button class="btn icon ghost" id="emojiBtn" title="Emoji" aria-label="Emoji">🙂</button>
+                <button class="btn icon ghost" id="gifBtn" title="GIF or image link" aria-label="GIF">GIF</button>
+                <button class="btn primary icon" id="sendBtn" aria-label="Send">➤</button>
+              </div>
+              <div class="card tight hide" id="emojiPop" style="position:absolute;bottom:64px;right:10px;z-index:20;width:220px">
+                <div id="emojiGrid" style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px"></div>
+              </div>
+              <div class="card tight hide" id="gifPop" style="position:absolute;bottom:64px;right:10px;z-index:20;width:260px">
+                <label class="help" for="gifUrl">Paste an image or GIF link</label>
+                <div class="row" style="gap:6px;margin-top:6px">
+                  <input id="gifUrl" placeholder="https://…/cat.gif" />
+                  <button class="btn primary small" id="gifSend">Send</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer id="footer"></footer>
+<script type="module" src="/js/room.js"></script>
+</body>
+</html>

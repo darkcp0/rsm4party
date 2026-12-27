@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Friends — RSM4PARTY</title>
+<link rel="stylesheet" href="/css/app.css" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+<header id="topbar"></header>
+<main class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h1 style="font-size:clamp(1.7rem,3vw,2.4rem)">Friends</h1>
+        <p style="margin:0">Find people, accept requests, and see who is online right now.</p>
+      </div>
+    </div>
+
+    <div class="card tight" style="margin-bottom:18px">
+      <input id="searchPeople" class="input" placeholder="Search by username" />
+    </div>
+    <div id="searchResults" class="list" style="margin-bottom:22px"></div>
+
+    <div class="grid-2">
+      <section class="card pad">
+        <h2 style="font-size:1.1rem">Requests</h2>
+        <div id="incoming" class="list"></div>
+        <h3 style="font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:18px">Sent</h3>
+        <div id="outgoing" class="list"></div>
+      </section>
+
+      <section class="card pad">
+        <h2 style="font-size:1.1rem">Your friends <span id="friendCount" class="muted"></span></h2>
+        <div id="friendsList" class="list"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer id="footer"></footer>
+<script type="module" src="/js/friends.js"></script>
+</body>
+</html>

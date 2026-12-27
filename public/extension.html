@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Browser extension — RSM4PARTY</title>
+<link rel="stylesheet" href="/css/app.css" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+<header id="topbar"></header>
+<main class="section">
+  <div class="wrap" style="max-width:860px">
+    <h1 style="font-size:clamp(1.7rem,3vw,2.4rem)">The RSM4PARTY Sync extension</h1>
+    <p style="max-width:75ch">
+      Netflix, Disney+ and the other subscription players cannot be controlled from a website: their streams are
+      DRM-protected and they expose no playback API. Teleparty and Rave solve this with a browser extension, and so
+      does RSM4PARTY. The extension runs inside the streaming page, in your own signed-in browser, finds the HTML5
+      video element, and exchanges play, pause, seek and position with your room.
+    </p>
+
+    <div class="card pad" style="margin:18px 0">
+      <h2 style="font-size:1.1rem">Install it (Chrome, Edge, Brave, Opera)</h2>
+      <ol style="color:var(--muted);line-height:1.8;padding-left:20px;margin:0">
+        <li>Get the <code>extension</code> folder from the project (it is the unpacked extension).</li>
+        <li>Open <code>chrome://extensions</code> and switch on <strong>Developer mode</strong>.</li>
+        <li>Click <strong>Load unpacked</strong> and pick the <code>extension</code> folder.</li>
+        <li>In RSM4PARTY, open <a href="/profile.html">your profile</a> → <strong>Browser extension</strong> → create a device token. Copy it; it is shown once.</li>
+        <li>Click the extension icon, enter your server URL (for example <code>https://your-app.onrender.com</code>), the room code, and the token. Press Connect.</li>
+        <li>Open the streaming site in the same browser and start the title. The room host's player drives everyone else.</li>
+      </ol>
+    </div>
+
+    <div class="grid-2">
+      <div class="card pad">
+        <h3>What it does</h3>
+        <ul style="color:var(--muted);line-height:1.7;padding-left:18px">
+          <li>Finds the page's <code>&lt;video&gt;</code> element, including inside shadow DOM and same-origin frames.</li>
+          <li>Reports the host's real play, pause, seek and position to the room.</li>
+          <li>Applies the room clock in every other browser, correcting drift every second.</li>
+          <li>Reconnects by itself when the room or the network drops.</li>
+        </ul>
+      </div>
+      <div class="card pad">
+        <h3>What it never does</h3>
+        <ul style="color:var(--muted);line-height:1.7;padding-left:18px">
+          <li>No DRM handling, no stream capture, no screen scraping.</li>
+          <li>No passwords, cookies or account credentials — it only sees the page's own video element.</li>
+          <li>No sharing of one subscription with other people: everyone watches in their own account.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card pad" style="margin-top:18px">
+      <h2 style="font-size:1.1rem">How far it is verified</h2>
+      <p style="margin-bottom:8px">
+        The content script was exercised in real Chrome against a page with a video element inside a shadow root:
+        it attached, reported live playback state, obeyed a "play at 25s" command, obeyed pause, and corrected a
+        deliberate 25-second drift back to the room clock. The server side it talks to (device token, position
+        reports, broadcast) is covered by the automated end-to-end tests.
+      </p>
+      <p style="margin-bottom:0">
+        What is <strong>not</strong> verified here: a live run on netflix.com or disneyplus.com. That needs your own
+        signed-in browser and a real title, which cannot be done from this build environment. Load the extension,
+        open a room, and if a site's player does not expose a usable video element the extension stays idle and the
+        room falls back to the synchronized countdown — it will not pretend to be synced.
+      </p>
+    </div>
+
+    <div class="card pad" style="margin-top:18px">
+      <h3>Supported sites in the manifest</h3>
+      <p class="muted" style="margin-bottom:6px">netflix.com · disneyplus.com · primevideo.com · max.com · play.hbomax.com · hulu.com · tv.apple.com · local test pages</p>
+      <p class="help" style="margin:0">
+        Sites are listed because the extension is allowed to run there, not because each one has been verified end to end.
+        YouTube, Vimeo and direct video files do not need the extension at all.
+      </p>
+    </div>
+
+    <p style="margin-top:22px"><a class="btn" href="/platforms.html">Back to platform support</a></p>
+  </div>
+</main>
+<footer id="footer"></footer>
+<script type="module">
+  import { topbar, footer } from '/js/shell.js';
+  import { loadMe } from '/js/api.js';
+  await loadMe();
+  topbar('platforms');
+  footer();
+</script>
+</body>
+</html>

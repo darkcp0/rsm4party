@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RSM4PARTY — watch together, in sync</title>
+<meta name="description" content="Private and public watch-party rooms with real-time chat, voice and synchronized playback." />
+<link rel="stylesheet" href="/css/app.css" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+<header id="topbar"></header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="fade-up">
+        <span class="chip live">Live rooms</span>
+        <h1 style="margin-top:14px">Watch together.<br /><span>Frame for frame.</span></h1>
+        <p class="lead">
+          RSM4PARTY puts everyone in the same room: one room code, one invite link, one authoritative
+          clock. Chat and voice run in real time, and playback stays in sync for YouTube, Vimeo and your
+          own video files — with no extension at all.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="/rooms.html" id="ctaMain">Create a room</a>
+          <a class="btn" href="/rooms.html">Browse public rooms</a>
+        </div>
+        <p class="hero-note" id="heroNote">
+          Free to start. No streaming passwords, ever — we never ask for them.
+        </p>
+      </div>
+
+      <div class="hero-visual fade-up">
+        <div class="poster-stack" aria-hidden="true">
+          <div class="poster p1"><span>Late night<br />premiere</span></div>
+          <div class="poster p2"><span>Anime<br />marathon</span></div>
+          <div class="poster p3"><span>Action<br />double bill</span></div>
+          <div class="poster p4"><span>Quiet<br />documentary</span></div>
+          <div class="poster p5"><span>Music<br />session</span></div>
+          <div class="poster p6"><span>Season<br />finale</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="authSection" hidden>
+    <div class="wrap" style="max-width:520px">
+      <div class="card pad fade-up">
+        <div class="tabs" style="margin:-8px -8px 18px;border-radius:12px;overflow:hidden">
+          <button class="tab" id="tabLogin" type="button">Sign in</button>
+          <button class="tab" id="tabRegister" type="button">Create account</button>
+        </div>
+
+        <form id="loginForm" class="stack">
+          <div class="field">
+            <label for="loginId">Username or email</label>
+            <input id="loginId" name="login" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="loginPw">Password</label>
+            <input id="loginPw" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <div class="form-error" id="loginError"></div>
+          <button class="btn primary" type="submit" id="loginBtn">Sign in</button>
+        </form>
+
+        <form id="registerForm" class="stack" hidden>
+          <div class="field">
+            <label for="regUser">Username</label>
+            <input id="regUser" name="username" autocomplete="username" minlength="3" maxlength="20" required />
+            <span class="help">3–20 letters, numbers or underscores. This is what other people see.</span>
+          </div>
+          <div class="field">
+            <label for="regEmail">Email</label>
+            <input id="regEmail" name="email" type="email" autocomplete="email" required />
+            <span class="help">Used only to sign in. Never shown in rooms.</span>
+          </div>
+          <div class="field">
+            <label for="regPw">Password</label>
+            <input id="regPw" name="password" type="password" autocomplete="new-password" minlength="8" required />
+            <span class="help">At least 8 characters.</span>
+          </div>
+          <div class="form-error" id="registerError"></div>
+          <button class="btn primary" type="submit" id="registerBtn">Create account</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Built for a real movie night</h2>
+          <p style="margin:0">Everything below is implemented and running, not a mock-up.</p>
+        </div>
+      </div>
+      <div class="feature-grid">
+        <div class="feature">
+          <span class="ic">⏱️</span>
+          <h3>One authoritative clock</h3>
+          <p>The server owns playback state. Play, pause and seek land everywhere within a few hundred milliseconds, and late joiners start at the right second.</p>
+        </div>
+        <div class="feature">
+          <span class="ic">💬</span>
+          <h3>Chat that arrives instantly</h3>
+          <p>Messages, replies, emoji reactions, typing indicators, read receipts and message history — all over one WebSocket per person.</p>
+        </div>
+        <div class="feature">
+          <span class="ic">🎙️</span>
+          <h3>Voice and video</h3>
+          <p>WebRTC audio and camera between participants, with mute, camera off and screen share. Media flows peer to peer.</p>
+        </div>
+        <div class="feature">
+          <span class="ic">🔒</span>
+          <h3>Private rooms that stay private</h3>
+          <p>A private room is locked by default: joining with the code sends a request, and the host approves or rejects it.</p>
+        </div>
+        <div class="feature">
+          <span class="ic">🧩</span>
+          <h3>Extension for Netflix &amp; Disney+</h3>
+          <p>Those players cannot be driven from a website. Our Manifest V3 extension hooks the video element in your own browser, in your own session.</p>
+        </div>
+        <div class="feature">
+          <span class="ic">🛡️</span>
+          <h3>Honest by design</h3>
+          <p>No fake connection badges and no simulated sync. If a platform cannot sync, the page says so and gives you a working alternative.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card pad">
+        <div class="row between wrap" style="gap:20px">
+          <div style="max-width:640px">
+            <h2>What syncs automatically, and what does not</h2>
+            <p style="margin-bottom:0">
+              <strong style="color:var(--text)">In-page sync, no extension:</strong> YouTube, Vimeo, direct video files and audio files.<br />
+              <strong style="color:var(--text)">Extension sync:</strong> Netflix and Disney+ (and any site with a standard HTML5 video element).<br />
+              <strong style="color:var(--text)">Manual start only:</strong> Prime Video, Max, Hulu, Apple TV+, Twitch, Spotify, Google Drive — these expose no playback API, so the room gives you a synchronized countdown instead.
+            </p>
+          </div>
+          <a class="btn violet" href="/platforms.html">See platform support</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="footer"></footer>
+<script type="module" src="/js/home.js"></script>
+</body>
+</html>

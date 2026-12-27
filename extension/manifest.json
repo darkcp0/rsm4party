@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "RSM4PARTY Sync",
+  "version": "1.0.0",
+  "description": "Synchronize Netflix, Disney+ and other HTML5 video players with your RSM4PARTY watch-party room. No DRM handling, no credentials.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": [
+    "https://www.netflix.com/*",
+    "https://www.disneyplus.com/*",
+    "https://www.primevideo.com/*",
+    "https://www.max.com/*",
+    "https://play.hbomax.com/*",
+    "https://www.hulu.com/*",
+    "https://tv.apple.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "https://*/*"
+  ],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "RSM4PARTY Sync" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.netflix.com/*",
+        "https://www.disneyplus.com/*",
+        "https://www.primevideo.com/*",
+        "https://www.max.com/*",
+        "https://play.hbomax.com/*",
+        "https://www.hulu.com/*",
+        "https://tv.apple.com/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
