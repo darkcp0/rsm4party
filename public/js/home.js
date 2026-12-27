@@ -1,8 +1,10 @@
 import { api, el, loadMe, toast, state } from './api.js';
 import { topbar, footer } from './shell.js';
+import { initTilt } from './tilt.js';
 
 topbar();
 footer();
+initTilt();
 
 const me = await loadMe();
 const params = new URLSearchParams(location.search);
